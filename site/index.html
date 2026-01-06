@@ -1,12 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <h1>Olar Mundo</h1>
-</head>
-<body>
-    
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <!-- <script type="text/javascript" src="src/brython.js"></script> -->
+        <!-- <script src="https://cdn.jsdelivr.net/npm/brython@3.14.0/brython_stdlib.js"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/brython@3.14.0/brython.min.js"></script>
+    </script>
+    </head>
+    <body>
+        <script type="text/python">
+            from browser import bind, document, html
+
+            @bind('button', 'click')
+            def click_btn(event):
+                document <= html.P('Clicado')
+
+            print('inhainn')
+        </script>
+        <h1>Olar Mundo</h1>
+        <button type="button" name="button">Click in heree</button>
+    </body>
 </html>
