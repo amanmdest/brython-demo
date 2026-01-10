@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Brython</title>
+        <!-- <script type="text/javascript" src="src/brython.js"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/brython@3.14/brython.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/brython@3.14/brython_stdlib.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
+        
+        <style media="screen">
+
+        </style>
+        
+        <script type="text/python3">
+            import browser
+            from browser import ajax, bind, document, window
+            from json import loads
+
+            @bind('input[type="text"]', 'keyup')
+            def click_btn(event):
+                valor = event.currentTarget.value
+                document.select_one('span').text = valor
+
+            def on_complete(req):
+                document.select_one('span').text = req.text
+                
+            def request(event):
+                ajax.post('/rota', oncomplete=on_complete)
+                
+            document.select_one('button').bind('click', request)
+        </script>
+    </head>
+    <body onload="brython()">
+        <label for="texto"></label>
+        <fieldset>
+            <legend>Meu Programa</legend>
+            <input type="text" name="texto" value="">
+            <br>
+            <span></span>
+        </fieldset>
+        <button type="button" name="button">Fazer request</button>
+    </body>
+</html>
